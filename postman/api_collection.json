@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Smart Data Masking System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Login as Customer Support",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"support_agent\", \"password\": \"password123\"}"
+        },
+        "url": {"raw": "http://127.0.0.1:8000/auth/login", "host": ["http://127.0.0.1:8000"], "path": ["auth", "login"]}
+      }
+    },
+    {
+      "name": "2. Execute Masked Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{jwt_token}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sql\": \"SELECT customer_id, full_name, email, phone_number FROM customers LIMIT 5\", \"db_backend\": \"sqlite\"}"
+        },
+        "url": {"raw": "http://127.0.0.1:8000/query/execute", "host": ["http://127.0.0.1:8000"], "path": ["query", "execute"]}
+      }
+    },
+    {
+      "name": "3. Get Sensitivity Catalog",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+        "url": {"raw": "http://127.0.0.1:8000/detection/catalog", "host": ["http://127.0.0.1:8000"], "path": ["detection", "catalog"]}
+      }
+    },
+    {
+      "name": "4. Verify Audit Logs & Integrity",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{jwt_token}}"}],
+        "url": {"raw": "http://127.0.0.1:8000/audit/logs", "host": ["http://127.0.0.1:8000"], "path": ["audit", "logs"]}
+      }
+    }
+  ]
+}

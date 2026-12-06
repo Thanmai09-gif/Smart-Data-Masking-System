@@ -1,0 +1,50 @@
+# ============================================================================
+# SMART DATA MASKING SYSTEM - GITIGNORE
+# ============================================================================
+
+# Python Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment Variables & Secrets (NEVER commit real keys to GitHub!)
+.env
+.env.local
+.env.*.local
+
+# Generated Databases & Runtime Catalogs (Regenerated via seed_data.py)
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/sensitivity_catalog.json
+
+# Keep the data/ directory tracked in Git even when empty
+!data/.gitkeep
+
+# macOS System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE / Editor Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/

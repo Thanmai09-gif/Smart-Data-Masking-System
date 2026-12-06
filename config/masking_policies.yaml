@@ -1,0 +1,85 @@
+# ============================================================================
+# SMART DATA MASKING SYSTEM - ROLE-BASED MASKING POLICIES
+# Masking Strategies: UNMASKED | PARTIAL_CARD | PARTIAL_PHONE | PARTIAL_EMAIL |
+#                     PARTIAL_ACCOUNT | HASH_HMAC | REDACT | DENY
+# ============================================================================
+
+roles:
+  CUSTOMER_SUPPORT:
+    description: "Frontline support agents verifying customer identity without seeing full financial balances or government IDs."
+    allowed_tables:
+      - branches
+      - customers
+      - accounts
+      - cards
+      - transactions
+      - support_tickets
+    default_unknown_column: DENY
+    category_policies:
+      PUBLIC: UNMASKED
+      PII_HIGH: PARTIAL_OR_REDACT
+      FINANCIAL_CONFIDENTIAL: DENY
+    column_overrides:
+      customers.full_name: UNMASKED
+      customers.email: PARTIAL_EMAIL
+      customers.phone_number: PARTIAL_PHONE
+      customers.date_of_birth: REDACT
+      customers.address: REDACT
+      cards.card_number: PARTIAL_CARD
+      cards.cvv: REDACT
+      accounts.account_number: PARTIAL_ACCOUNT
+      accounts.balance: DENY
+      transactions.amount: DENY
+      kyc.pan_number: DENY
+      kyc.aadhaar_number: DENY
+
+  DATA_ANALYST:
+    description: "BI & Risk Analysts requiring consistent anonymized joins (HMAC-SHA256) and financial amounts without direct customer identity."
+    allowed_tables:
+      - branches
+      - customers
+      - kyc
+      - accounts
+      - cards
+      - transactions
+      - beneficiaries
+      - support_tickets
+    default_unknown_column: DENY
+    category_policies:
+      PUBLIC: UNMASKED
+      PII_HIGH: HASH_HMAC
+      FINANCIAL_CONFIDENTIAL: UNMASKED
+    column_overrides:
+      customers.full_name: HASH_HMAC
+      customers.email: HASH_HMAC
+      customers.phone_number: HASH_HMAC
+      customers.date_of_birth: REDACT
+      customers.address: REDACT
+      kyc.pan_number: HASH_HMAC
+      kyc.aadhaar_number: HASH_HMAC
+      cards.card_number: HASH_HMAC
+      cards.cvv: DENY
+      accounts.account_number: HASH_HMAC
+      accounts.balance: UNMASKED
+      transactions.amount: UNMASKED
+      beneficiaries.beneficiary_name: HASH_HMAC
+      beneficiaries.beneficiary_account: HASH_HMAC
+
+  DATABASE_ADMIN:
+    description: "Authorized Database Administrators with full audit-logged visibility."
+    allowed_tables:
+      - branches
+      - employees
+      - customers
+      - kyc
+      - accounts
+      - cards
+      - transactions
+      - beneficiaries
+      - support_tickets
+    default_unknown_column: UNMASKED
+    category_policies:
+      PUBLIC: UNMASKED
+      PII_HIGH: UNMASKED
+      FINANCIAL_CONFIDENTIAL: UNMASKED
+    column_overrides: {}
